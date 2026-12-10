@@ -20,7 +20,7 @@ public class SecurityConfig {
   @Bean
   @Order(0)
   public SecurityFilterChain publicEndpoints(HttpSecurity http) throws Exception {
-    return http.securityMatcher("/cities/**", "/districts/**")
+    return http.securityMatcher("/cities/**", "/districts/**", "/quarters/**")
         .csrf(AbstractHttpConfigurer::disable)
         .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
         .build();
